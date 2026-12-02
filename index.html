@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>URVILO SolarDrive — RC Controller & Live Telemetry</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="remote-shell">
+    <!-- Top Bar: Connection & Live Telemetry -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="brand-title">URVILO <span>SolarDrive</span></span>
+        <button id="btnBleConnect" class="btn-conn ble" title="Connect via Web Bluetooth (BLE / HM-10)">
+          Bluetooth
+        </button>
+        <button id="btnSerialConnect" class="btn-conn serial" title="Connect via BT COM / USB Serial (9600 baud)">
+          BT COM (9600)
+        </button>
+        <span id="connStatus" class="status-pill offline">DISCONNECTED</span>
+      </div>
+
+      <div class="telemetry-group">
+        <!-- Battery Telemetry Card (A0) -->
+        <div class="tele-card">
+          <div class="tele-row">
+            <span class="tele-label">BATTERY (A0)</span>
+            <button id="btnBattProfile" class="mini-tag" title="Switch Battery Profile">2S Li-ion</button>
+          </div>
+          <div class="tele-main">
+            <span id="battVoltage">0.00 V</span>
+            <span id="battPercent" class="pct-text">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="battBar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Solar & Current Telemetry Card (A1) -->
+        <div class="tele-card">
+          <div class="tele-row">
+            <span class="tele-label">SOLAR / LOAD (A1)</span>
+            <button id="btnZeroCurrent" class="mini-tag green" title="Calibrate Zero Offset">Zero A1</button>
+          </div>
+          <div class="tele-main">
+            <span id="solarStatus" class="solar-badge standby">SOLAR: STANDBY</span>
+          </div>
+          <div class="tele-sub">
+            <span id="currentVal">I: 0.00 A</span>
+            <span>|</span>
+            <span id="powerVal">P: 0.00 W</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Zero-Scroll Remote Deck -->
+    <main class="remote-deck">
+      <!-- Left Thumb Pad: Forward & Backward -->
+      <section class="thumb-pad">
+        <button class="drive-btn" data-cmd="F" id="btnF">
+          <span class="arrow">▲</span>
+          <span class="lbl">FORWARD</span>
+          <span class="key-hint">F / W</span>
+        </button>
+        <button class="drive-btn" data-cmd="B" id="btnB">
+          <span class="arrow">▼</span>
+          <span class="lbl">REVERSE</span>
+          <span class="key-hint">B / S</span>
+        </button>
+      </section>
+
+      <!-- Center Console: Speed Gears, Hold/Latch, Emergency Stop & Serial Log -->
+      <section class="center-console">
+        <div class="speed-header">
+          <span id="speedLabel">SPEED: <strong>7</strong> (PWM 210)</span>
+          <label class="hold-toggle">
+            <input type="checkbox" id="chkHoldMode" checked />
+            <span>HOLD MODE</span>
+          </label>
+        </div>
+
+        <input type="range" id="speedSlider" min="0" max="9" value="7" />
+
+        <div class="gear-row" id="gearRow">
+          <button class="gear-btn" data-gear="0">0</button>
+          <button class="gear-btn" data-gear="1">1</button>
+          <button class="gear-btn" data-gear="2">2</button>
+          <button class="gear-btn" data-gear="3">3</button>
+          <button class="gear-btn" data-gear="4">4</button>
+          <button class="gear-btn" data-gear="5">5</button>
+          <button class="gear-btn" data-gear="6">6</button>
+          <button class="gear-btn active" data-gear="7">7</button>
+          <button class="gear-btn" data-gear="8">8</button>
+          <button class="gear-btn" data-gear="9">9</button>
+        </div>
+
+        <button id="btnStop" class="stop-btn">
+          ■ EMERGENCY STOP (S)
+        </button>
+
+        <div class="log-box" id="serialLog">
+          <div class="log-line">Ready — Pair HC-05 (9600) or BLE module to start...</div>
+        </div>
+      </section>
+
+      <!-- Right Thumb Pad: Left & Right Steering -->
+      <section class="thumb-pad">
+        <button class="drive-btn" data-cmd="L" id="btnL">
+          <span class="arrow">◀</span>
+          <span class="lbl">LEFT</span>
+          <span class="key-hint">L / A</span>
+        </button>
+        <button class="drive-btn" data-cmd="R" id="btnR">
+          <span class="arrow">▶</span>
+          <span class="lbl">RIGHT</span>
+          <span class="key-hint">R / D</span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
